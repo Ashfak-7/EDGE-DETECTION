@@ -51,29 +51,92 @@ Display all edge-detected images for comparison.
 
 - **Name:** ASHFAK N 
 - **Register No:**  212225230022
+
+## Program
+
+```python
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+image = cv2.imread('ASHFAK.png')  # Replace with your image path
+gray_image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+# Original Image
+plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+plt.title('Original Image')
+plt.axis('off')
+```
+
+```python
+sobel_x = cv2.Sobel(gray_image, cv2.CV_64F, 1, 0, ksize=5)  # Sobel in x direction
+sobel_y = cv2.Sobel(gray_image, cv2.CV_64F, 0, 1, ksize=5)  # Sobel in y direction
+sobel_combined = cv2.magnitude(sobel_x, sobel_y)  # Combine both directions
+plt.imshow(sobel_combined, cmap='gray')
+plt.title('Sobel Edge Detection')
+plt.axis('off')
+```
+
+```python
+laplacian = cv2.Laplacian(gray_image, cv2.CV_64F)
+plt.imshow(laplacian, cmap='gray')
+plt.title('Laplacian Edge Detection')
+plt.axis('off')
+```
+
+```python
+canny_edges = cv2.Canny(gray_image, 50, 150)
+plt.imshow(canny_edges, cmap='gray')
+plt.title('Canny Edge Detection')
+plt.axis('off')
+```
+
+
+
+
+
+
+
+
+
 ---
 
 ## Output
+
+###  Original Image
+
+<img width="306" height="410" alt="image" src="https://github.com/user-attachments/assets/2eabc1c5-e2f9-4312-b8c5-3edff4a641a4" />
+
+
+
 
 ###  Sobel Edge Detector
 - Detects edges in horizontal and vertical directions  
 - Produces gradient-based edge map  
 
-###  Prewitt Edge Detector
-- Similar to Sobel but simpler kernel  
-- Detects directional edges  
 
-###  Roberts Edge Detector
-- Detects edges using diagonal gradients  
-- Sensitive to noise  
+<img width="306" height="410" alt="image" src="https://github.com/user-attachments/assets/4c0386b6-6c04-4a94-ab9b-cd69b94f53df" />
+
+
+
+
 
 ###  Laplacian Edge Detector
 - Detects edges using second-order derivatives  
 - Highlights rapid intensity changes  
 
+
+<img width="306" height="410" alt="image" src="https://github.com/user-attachments/assets/dd5deb69-d01a-47da-915b-f4875b647182" />
+
+
+
+
 ###  Canny Edge Detector
 - Multi-stage edge detection  
 - Produces clean and thin edges  
+
+
+<img width="306" height="410" alt="image" src="https://github.com/user-attachments/assets/bd8cb596-c5cb-42da-944f-fd1f908602de" />
+
 
 ---
 
